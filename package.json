@@ -1,7 +1,32 @@
 {
   "name": "shopsphere",
   "private": true,
-  "workspaces": ["frontend", "backend"],
-  "scripts": { "dev": "concurrently \"npm run dev --workspace backend\" \"npm run dev --workspace frontend\"", "build": "npm run build --workspace frontend", "test": "npm run test --workspace backend" },
-  "devDependencies": { "concurrently": "^9.1.2" }
+  "version": "2.0.0",
+  "description": "ShopSphere full-stack e-commerce platform (React + Vite + Tailwind + Express + MongoDB)",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace backend\" \"npm run dev --workspace frontend\"",
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "build": "npm run build --workspace frontend",
+    "start": "npm run start --workspace backend",
+    "seed": "npm run seed --workspace backend",
+    "test": "npm run test --workspace backend && npm run test --workspace frontend",
+    "test:backend": "npm run test --workspace backend",
+    "test:frontend": "npm run test --workspace frontend",
+    "lint": "npm run lint --workspace backend && npm run lint --workspace frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "rollup": "npm:@rollup/wasm-node@4.71.1"
+  },
+  "overrides": {
+    "rollup": "$rollup"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
 }

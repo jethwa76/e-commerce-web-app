@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #19261e;
+  --color-ink-soft: #283b30;
+  --color-cream: #f7f5ef;
+  --color-cream-dark: #eceae1;
+  --color-paper: #ffffff;
+  --color-sage: #dbe4d8;
+  --color-lime: #d8f057;
+  --color-lime-hover: #cde742;
+  --color-muted: #5d6860;
+  --color-line: #dedfd8;
+
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.025em;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-ink text-white px-5 py-3 text-sm font-semibold transition-colors hover:bg-ink-soft disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-cream;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 bg-lime text-ink px-5 py-3 text-sm font-semibold transition-colors hover:bg-lime-hover disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-ink/25 bg-transparent text-ink px-5 py-3 text-sm font-semibold transition-colors hover:border-ink hover:bg-ink/5 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-ink;
+  }
+
+  .input-field {
+    @apply w-full border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
+  }
+
+  .card {
+    @apply bg-white border border-line/70;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #e8e6dd 25%, #f2f0e8 50%, #e8e6dd 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
