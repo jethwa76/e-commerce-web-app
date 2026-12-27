@@ -1,6 +1,9 @@
 const dotenv = require('dotenv');
 const crypto = require('crypto');
+const path = require('path');
 
+// Load backend/.env regardless of cwd, falling back to a root .env if present.
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 dotenv.config();
 
 const NODE_ENV = process.env.NODE_ENV || 'development';
